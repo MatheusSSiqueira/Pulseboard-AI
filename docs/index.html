@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pulseboard-AI — tarefas no Trello por conversa</title>
+<meta name="description" content="Agente Google ADK + Gemini que organiza seu dia no Trello, com JSON Hub e TCP/IP Inspector no pipeline.">
+<style>
+:root{--bg:#0b1020;--card:#141b34;--fg:#e8ecf8;--mut:#9aa6c7;--a:#6ee7b7;--b:#60a5fa;--c:#f472b6}
+*{box-sizing:border-box}body{margin:0;font:16px/1.6 system-ui,Segoe UI,Roboto,sans-serif;background:radial-gradient(1000px 500px at 20% -10%,#1d2a5a,transparent),var(--bg);color:var(--fg)}
+main{max-width:1000px;margin:auto;padding:48px 20px}
+h1{font-size:clamp(2rem,6vw,3.4rem);margin:.2em 0;background:linear-gradient(90deg,var(--a),var(--b),var(--c));-webkit-background-clip:text;color:transparent}
+p.lead{color:var(--mut);font-size:1.15rem;max-width:680px}
+.btn{display:inline-block;padding:.7em 1.2em;border-radius:10px;background:var(--a);color:#06281c;font-weight:700;text-decoration:none;margin:.3em .4em .3em 0}
+.btn.alt{background:transparent;color:var(--fg);border:1px solid #33407a}
+.board{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:16px;margin:36px 0}
+.col{background:var(--card);border-radius:14px;padding:14px;border-top:4px solid var(--c1)}
+.col h3{margin:.2em 0 .8em;font-size:1rem}.t{background:#1d2650;border-radius:8px;padding:10px;margin:8px 0;font-size:.92rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:16px}
+.card{background:var(--card);border-radius:14px;padding:20px}.card h2{margin-top:0;font-size:1.1rem}
+code,pre{background:#0a0f22;border-radius:8px;font-size:.88rem}code{padding:.1em .4em}pre{padding:14px;overflow:auto}
+footer{margin-top:48px;color:var(--mut);font-size:.9rem}
+@media (prefers-reduced-motion:no-preference){.t{transition:transform .2s}.t:hover{transform:translateX(4px)}}
+</style>
+</head>
+<body><main>
+<span style="color:var(--a)">● Desafio DIO · Google ADK · Gemini · Trello</span>
+<h1>Pulseboard-AI</h1>
+<p class="lead">Converse com o agente e veja o seu dia ganhar forma num quadro do Trello: criar, listar e mover tarefas entre <b>A fazer</b>, <b>Em andamento</b> e <b>Concluído</b>.</p>
+<a class="btn" href="https://github.com/MatheusSSiqueira/Pulseboard-AI#-configuração">Começar</a>
+<a class="btn alt" href="https://github.com/MatheusSSiqueira/Pulseboard-AI">GitHub</a>
+
+<div class="board" aria-label="Exemplo de quadro">
+ <div class="col" style="--c1:#60a5fa"><h3>📝 A fazer</h3><div class="t">Revisar PR #12</div><div class="t">Estudar ADK</div></div>
+ <div class="col" style="--c1:#fbbf24"><h3>🚧 Em andamento</h3><div class="t">Escrever README</div></div>
+ <div class="col" style="--c1:#6ee7b7"><h3>✅ Concluído</h3><div class="t">Configurar Trello</div></div>
+</div>
+
+<div class="grid">
+ <div class="card"><h2>🧰 Ferramentas Trello</h2><p>Criar, listar, mover, remover e multi-quadro, com status tolerante (“conduído”, “done”) e datas sem erro de fuso.</p></div>
+ <div class="card"><h2>🧾 JSON Hub</h2><p>Valida argumentos e respostas de cada ferramenta com JSON Schema; importa/exporta tarefas em lote.</p></div>
+ <div class="card"><h2>🛰️ TCP/IP Inspector</h2><p>Checa DNS/TCP/TLS antes de chamar o Trello e diagnostica interfaces, portas e latência.</p></div>
+ <div class="card"><h2>🔀 GitHub Flow + CI/CD</h2><p>PRs, testes em 4 versões do Python, CodeQL, pip-audit, gitleaks, Docker e releases por tag.</p></div>
+</div>
+
+<h2 style="margin-top:40px">Rodando</h2>
+<pre><code>pip install -r requirements.txt
+cp .env.exemplo .env
+python -m pulseboard.cli doctor
+adk web</code></pre>
+<footer>MIT · feito por <a style="color:var(--b)" href="https://github.com/MatheusSSiqueira">@MatheusSSiqueira</a></footer>
+</main></body></html>
