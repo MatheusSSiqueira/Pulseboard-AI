@@ -134,6 +134,7 @@ def check_connectivity(host: str, port: int = 443, timeout: float = 3.0) -> dict
             out["tcp_ms"] = round((time.perf_counter() - t1) * 1000, 1)
             if port in (443, 8443):
                 ctx = ssl.create_default_context()
+                ctx.minimum_version = ssl.TLSVersion.TLSv1_2
                 with ctx.wrap_socket(sock, server_hostname=host) as tls:
                     out["tls"] = {"versao": tls.version(), "cifra": tls.cipher()[0]}
     except ssl.SSLError as e:
