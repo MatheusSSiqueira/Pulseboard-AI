@@ -1,0 +1,9 @@
+name: 🐛 Bug
+description: Algo não funciona
+labels: [bug]
+body:
+  - type: textarea
+    attributes: { label: O que aconteceu, description: Inclua a saída de `python -m pulseboard.cli doctor` (sem segredos) }
+    validations: { required: true }
+  - type: textarea
+    attributes: { label: Como reproduzir }

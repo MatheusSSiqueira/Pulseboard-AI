@@ -1,0 +1,7 @@
+name: ✨ Ideia
+description: Sugira uma melhoria
+labels: [enhancement]
+body:
+  - type: textarea
+    attributes: { label: Qual problema isso resolve? }
+    validations: { required: true }

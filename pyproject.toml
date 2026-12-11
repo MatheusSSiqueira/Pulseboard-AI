@@ -1,0 +1,32 @@
+[project]
+name = "pulseboard-ai"
+version = "1.0.0"
+description = "Agente de tarefas no Trello com Google ADK, Gemini, JSON Hub e TCP/IP Inspector"
+readme = "README.md"
+requires-python = ">=3.10"
+license = { text = "MIT" }
+dynamic = ["dependencies"]
+
+[project.scripts]
+pulseboard = "pulseboard.cli:main"
+
+[tool.setuptools.dynamic]
+dependencies = { file = ["requirements.txt"] }
+
+[tool.setuptools.packages.find]
+include = ["pulseboard*"]
+
+[tool.ruff]
+line-length = 140
+target-version = "py310"
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "B", "UP", "S"]
+ignore = ["S101", "S110", "E741", "E501"]
+
+[tool.ruff.lint.per-file-ignores]
+"tests/*" = ["S"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q --cov=pulseboard --cov-report=term-missing"
