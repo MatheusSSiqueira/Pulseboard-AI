@@ -6,6 +6,6 @@ Formato [Keep a Changelog](https://keepachangelog.com/pt-BR/1.1.0/); versionamen
 - Agente ADK + Gemini com ferramentas Trello (criar, listar, mover, remover, multi-quadro).
 - JSON Hub (validar, formatar, consultar, comparar, importar/exportar tarefas) e TCP/IP Inspector (interfaces, conexões, conectividade, varredura limitada).
 - Pipeline `before_tool`/`after_tool` com validação JSON Schema, pré-checagem de rede e auditoria.
-- CLI `doctor` / `setup-board`, testes, CI/CD, CodeQL, Pages, Docker.
+- CLI `doctor` / `setup-board`, testes, CI/CD, CodeQL, Docker.
 ### Fixed (ideias do desafio)
 - Data do Trello com um dia a menos; status com acento/variações; `try/except` em todas as ferramentas; conexão centralizada.

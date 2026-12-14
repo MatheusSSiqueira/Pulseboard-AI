@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import argparse
+import base64
 import os
 import sys
 
@@ -68,7 +69,13 @@ def setup_board() -> int:
     return 0
 
 
-LOGO_URL = "https://matheusssiqueira.github.io/Pulseboard-AI/logo.svg"
+_LOGO_SVG = (
+    '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1">'
+    '<stop offset="0" stop-color="#6ee7b7"/><stop offset="1" stop-color="#60a5fa"/></linearGradient></defs>'
+    '<rect width="64" height="64" rx="14" fill="#0b1020"/><path d="M8 34h12l6-16 10 30 7-20 4 6h9" fill="none" '
+    'stroke="url(#g)" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+)
+LOGO_URL = "data:image/svg+xml;base64," + base64.b64encode(_LOGO_SVG.encode()).decode()  # sem hospedagem externa
 
 
 def web(extra: list[str] | None = None) -> int:
