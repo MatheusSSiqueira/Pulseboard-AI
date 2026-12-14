@@ -68,10 +68,25 @@ def setup_board() -> int:
     return 0
 
 
+LOGO_URL = "https://matheusssiqueira.github.io/Pulseboard-AI/logo.svg"
+
+
+def web(extra: list[str] | None = None) -> int:
+    """Sobe o `adk web` com a marca Pulseboard AI (e ajustes automáticos para o Codespaces)."""
+    import subprocess
+
+    cmd = [sys.executable, "-m", "google.adk.cli", "web", "--logo-text", "Pulseboard AI", "--logo-image-url", LOGO_URL]
+    if os.getenv("CODESPACES") == "true":  # proxy do Codespaces reescreve Origin/Host
+        cmd += ["--allow_origins", "*"]
+    return subprocess.call([*cmd, *(extra or [])])  # noqa: S603
+
+
 def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="pulseboard", description="Utilitários do Pulseboard-AI")
-    p.add_argument("command", choices=["doctor", "setup-board"])
-    args = p.parse_args(argv)
+    p.add_argument("command", choices=["doctor", "setup-board", "web"])
+    args, extra = p.parse_known_args(argv)
+    if args.command == "web":
+        return web(extra)
     return doctor() if args.command == "doctor" else setup_board()
 
 
