@@ -4,7 +4,7 @@ setup:
 doctor:
 	python -m pulseboard.cli doctor
 run:
-	adk web
+	python -m pulseboard
 test:
 	python -m pytest
 lint:

@@ -36,6 +36,6 @@ def get_settings() -> Settings:
         api_secret=os.getenv("TRELLO_API_SECRET", ""),
         token=os.getenv("TRELLO_TOKEN", ""),
         board_name=os.getenv("TRELLO_BOARD_NAME", "DIO"),
-        model=os.getenv("PULSEBOARD_MODEL", "gemini-2.5-flash"),
+        model=os.getenv("PULSEBOARD_MODEL", "gemini-3.5-flash-lite"),
         net_allowlist=tuple(h.strip().lower() for h in allow.split(",") if h.strip()),
     )
