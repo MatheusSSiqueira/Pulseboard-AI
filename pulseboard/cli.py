@@ -57,16 +57,20 @@ def setup_board() -> int:
     from .trello_service import TrelloService, normalize_status
 
     s = get_settings()
-    svc = TrelloService()
-    existing = [b for b in svc.boards() if b.name == s.board_name]
-    board = existing[0] if existing else svc.client.add_board(s.board_name, default_lists=False)
-    have = {normalize_status(l.name) for l in board.list_lists()}
-    for name in CANONICAL_LISTS:
-        if name not in have:
-            board.add_list(name, pos="bottom")
-            print(f"+ lista '{name}' criada")
-    print(f"Quadro '{board.name}' pronto: {board.url}")
-    return 0
+    try:
+        svc = TrelloService()
+        existing = [b for b in svc.boards() if b.name == s.board_name]
+        board = existing[0] if existing else svc.client.add_board(s.board_name, default_lists=False)
+        have = {normalize_status(l.name) for l in board.list_lists()}
+        for name in CANONICAL_LISTS:
+            if name not in have:
+                board.add_list(name, pos="bottom")
+                print(f"+ lista '{name}' criada")
+        print(f"Quadro '{board.name}' pronto: {board.url}")
+        return 0
+    except Exception as e:  # noqa: BLE001
+        _line(False, f"Não foi possível configurar o quadro '{s.board_name}': {e}")
+        return 1
 
 
 _LOGO_SVG = (

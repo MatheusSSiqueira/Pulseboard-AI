@@ -1,0 +1,231 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Pulseboard-AI — Agente de tarefas no Trello com Google ADK e Gemini</title>
+  <meta name="description" content="Agente de IA em Python com Google ADK, Gemini e py-trello, com validação JSON Hub e TCP/IP Inspector embutidos no pipeline de ferramentas.">
+  <link rel="icon" type="image/svg+xml" href="./logo.svg">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#">
+        <img src="./logo.svg" alt="Pulseboard AI">
+        <span>Pulseboard AI</span>
+      </a>
+      <nav class="nav" aria-label="Seções">
+        <a href="#simulador">Simulador</a>
+        <a href="#pipeline">Pipeline</a>
+        <a href="#ferramentas">Ferramentas</a>
+        <a href="#executar">Executar</a>
+      </nav>
+      <a class="btn btn-secondary btn-sm" href="https://github.com/MatheusSSiqueira/Pulseboard-AI" target="_blank" rel="noopener">
+        Repositório GitHub
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <p class="eyebrow">Google ADK · Gemini · py-trello</p>
+          <h1>Organize o seu quadro do Trello por conversa.</h1>
+          <p class="lead">
+            Agente em Python que cria, lista, move e arquiva cards entre <strong>A fazer</strong>,
+            <strong>Em andamento</strong> e <strong>Concluído</strong> — com validação <strong>JSON Hub</strong>
+            e pré-checagem <strong>TCP/IP Inspector</strong> embutidos no pipeline de cada ferramenta.
+          </p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#simulador">Testar simulador</a>
+            <a class="btn btn-secondary" href="#executar">Rodar localmente</a>
+          </div>
+          <div class="meta-strip">
+            <span><strong>16</strong> ferramentas</span>
+            <span><strong>Python 3.10–3.13</strong> no CI</span>
+            <span><strong>CodeQL + gitleaks</strong></span>
+            <span><strong>MIT</strong> License</span>
+          </div>
+        </div>
+
+        <div class="hero-terminal" aria-label="Exemplo de diagnóstico CLI">
+          <div class="terminal-bar">
+            <span>pulseboard doctor</span>
+            <span>Python 3.12</span>
+          </div>
+          <div class="terminal-body">
+            <div><span class="t-cmd">$</span> python -m pulseboard.cli doctor</div>
+            <div class="t-dim">Pulseboard-AI v1.0.0 — doctor</div>
+            <div><span class="t-ok">✔</span> Python 3.12 (mínimo 3.10)</div>
+            <div><span class="t-ok">✔</span> GOOGLE_API_KEY · TRELLO_API_KEY · TRELLO_TOKEN</div>
+            <div><span class="t-ok">✔</span> api.trello.com:443 (31.8 ms, TLSv1.3)</div>
+            <div><span class="t-ok">✔</span> Quadro 'DIO' com A fazer, Em andamento, Concluído</div>
+            <br>
+            <div><span class="t-cmd">$</span> python -m pulseboard</div>
+            <div class="t-dim">→ http://127.0.0.1:8000 (Pulseboard AI)</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="simulador" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Demonstração interativa</p>
+          <h2>Veja o pipeline e o quadro reagirem juntos</h2>
+          <p class="lead" style="margin-bottom:0">
+            Simulação fiel ao fluxo do <code>adk web</code> ao lado do Trello. Clique em um comando ou digite abaixo para ver o <code>before_tool</code>, a ferramenta e o card se movendo.
+          </p>
+        </div>
+
+        <div class="sim-layout">
+          <div class="panel">
+            <div class="panel-head">
+              <span>Chat · Pulseboard AI</span>
+              <button type="button" id="reset-sim" class="chip">Reiniciar</button>
+            </div>
+            <div id="chat-log" class="chat-log" aria-live="polite">
+              <div class="msg msg-agent">
+                Olá! Hoje é <strong>15/12/2026</strong>. Quais são as tarefas do seu dia?
+              </div>
+            </div>
+            <div class="preset-row" aria-label="Comandos rápidos">
+              <button type="button" class="chip" data-preset='Criar tarefa "Revisar PR #12"'>+ Criar tarefa</button>
+              <button type="button" class="chip" data-preset='Mova "Estudar Google ADK" para em andamento'>→ Em andamento</button>
+              <button type="button" class="chip" data-preset='Marcar como conduído'>✓ Conduído</button>
+              <button type="button" class="chip" data-preset='Testar conectividade com Trello'>TLS Check</button>
+              <button type="button" class="chip" data-preset='Exportar tarefas em JSON'>Exportar JSON</button>
+            </div>
+            <form id="chat-form" class="chat-form">
+              <input id="chat-input" type="text" placeholder='Ex.: Criar tarefa "Publicar v1.1"' autocomplete="off">
+              <button type="submit" class="btn btn-primary btn-sm">Enviar</button>
+            </form>
+          </div>
+
+          <div class="panel">
+            <div class="panel-head">
+              <span>Quadro Trello · DIO</span>
+              <span class="sub">py-trello</span>
+            </div>
+            <div class="board-columns">
+              <div class="kanban-col">
+                <div class="col-head"><span>A fazer</span><span id="count-todo" class="col-count">0</span></div>
+                <div id="col-todo"></div>
+              </div>
+              <div class="kanban-col">
+                <div class="col-head"><span>Em andamento</span><span id="count-doing" class="col-count">0</span></div>
+                <div id="col-doing"></div>
+              </div>
+              <div class="kanban-col">
+                <div class="col-head"><span>Concluído</span><span id="count-done" class="col-count">0</span></div>
+                <div id="col-done"></div>
+              </div>
+            </div>
+            <div class="status-bar">
+              <span id="audit-summary">audit: 0 chamadas · preflight: api.trello.com TLSv1.3</span>
+              <span>simulação local</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pipeline" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Arquitetura · pulseboard/pipeline.py</p>
+          <h2>JSON Hub e TCP/IP Inspector no ciclo de cada chamada</h2>
+          <p class="lead" style="margin-bottom:0">
+            Os callbacks <code>before_tool_callback</code> e <code>after_tool_callback</code> do ADK garantem contratos válidos, rede saudável e auditoria em todas as ferramentas.
+          </p>
+        </div>
+
+        <div class="pipeline-grid">
+          <article class="step-card">
+            <div class="step-num">01 · before_tool</div>
+            <h3>Validação JSON Schema</h3>
+            <p>O JSON Hub limpa espaços e valida os argumentos. Se algo vier inválido, o modelo recebe o erro estruturado e corrige antes de bater na API.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">02 · before_tool</div>
+            <h3>Pré-checagem TCP/IP</h3>
+            <p>Antes de chamar o Trello, o Inspector verifica DNS, TCP e TLS ≥ 1.2 (com cache de 30 s) e devolve diagnóstico claro em caso de queda.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">03 · execução</div>
+            <h3>Ferramenta isolada</h3>
+            <p>Conexão única com o Trello, datas normalizadas ao meio-dia UTC (sem bug de dia a menos) e status tolerante a acentos e variações.</p>
+          </article>
+          <article class="step-card">
+            <div class="step-num">04 · after_tool</div>
+            <h3>Envelope e auditoria</h3>
+            <p>Garante o contrato <code>{"ok": bool}</code> e grava latência e resultado em <code>state['pulseboard_audit']</code> para inspeção no <code>adk web</code>.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section id="ferramentas" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Catálogo</p>
+          <h2>16 ferramentas prontas para o Gemini</h2>
+        </div>
+
+        <div class="filter-tabs" role="group" aria-label="Filtrar ferramentas">
+          <button type="button" class="tab-btn" data-filter="all" aria-pressed="true">Todas (16)</button>
+          <button type="button" class="tab-btn" data-filter="trello" aria-pressed="false">Trello (6)</button>
+          <button type="button" class="tab-btn" data-filter="hub" aria-pressed="false">JSON Hub (6)</button>
+          <button type="button" class="tab-btn" data-filter="net" aria-pressed="false">TCP/IP Inspector (4)</button>
+        </div>
+
+        <div id="tools-grid" class="tools-grid"></div>
+      </div>
+    </section>
+
+    <section id="executar" class="section">
+      <div class="container">
+        <div class="section-header">
+          <p class="eyebrow">Como rodar</p>
+          <h2>Em funcionamento em menos de dois minutos</h2>
+          <p class="lead" style="margin-bottom:0">
+            Funciona localmente (Python ≥ 3.10), no Docker (<code>docker compose up</code>) ou direto no GitHub Codespaces.
+          </p>
+        </div>
+
+        <div class="code-block">
+          <div class="code-head">
+            <span>bash</span>
+            <button type="button" id="copy-setup" class="copy-btn">Copiar</button>
+          </div>
+          <pre><code id="setup-code">git clone https://github.com/MatheusSSiqueira/Pulseboard-AI
+cd Pulseboard-AI
+python -m venv .venv && source .venv/bin/activate
+pip install -r requirements.txt
+cp .env.exemplo .env   # preencha GOOGLE_API_KEY e chaves do Trello
+python -m pulseboard.cli setup-board
+python -m pulseboard   # abre em http://localhost:8000</code></pre>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span>Pulseboard-AI · Licença MIT · Desafio DIO</span>
+      <div class="footer-links">
+        <a href="https://github.com/MatheusSSiqueira/Pulseboard-AI" target="_blank" rel="noopener">GitHub</a>
+        <a href="https://github.com/MatheusSSiqueira/Pulseboard-AI/releases" target="_blank" rel="noopener">Releases</a>
+        <a href="https://github.com/MatheusSSiqueira/Pulseboard-AI/blob/main/CONTRIBUTING.md" target="_blank" rel="noopener">Contribuir</a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
