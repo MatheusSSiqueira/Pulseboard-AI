@@ -127,7 +127,41 @@ function runCommand(input) {
     return;
   }
 
+  if (/(remover|remova|deletar|delete|apagar|arquivar|esvaziar|limpar)/.test(lower)) {
+    const ms = 41;
+    const byName = tasks.find((t) => lower.includes(t.nome.toLowerCase()));
+    if (byName) {
+      tasks = tasks.filter((t) => t.id !== byName.id);
+      renderBoard();
+      appendMessage("trace", `<span class="trace-ok">before_tool</span> JSON Schema ok · <span class="trace-ok">remover_tarefa</span> · <span class="trace-ok">after_tool</span> ok (${ms} ms)`);
+      appendMessage("agent", `Card <strong>${escapeHtml(byName.nome)}</strong> arquivado.`);
+      updateAudit("remover_tarefa", ms);
+      return;
+    }
+    const targetStatus = normalizeStatus(text);
+    if (targetStatus) {
+      const removed = tasks.filter((t) => t.status === targetStatus).length;
+      tasks = tasks.filter((t) => t.status !== targetStatus);
+      renderBoard();
+      appendMessage("trace", `<span class="trace-ok">before_tool</span> preflight Trello ok · <span class="trace-ok">remover_tarefa</span> (${removed}×) · <span class="trace-ok">after_tool</span> ok (${ms} ms)`);
+      appendMessage("agent", removed ? `Arquivei <strong>${removed}</strong> tarefa(s) da lista <strong>${targetStatus}</strong>.` : `A lista <strong>${targetStatus}</strong> já estava vazia.`);
+      updateAudit("remover_tarefa", ms);
+      return;
+    }
+    const total = tasks.length;
+    tasks = [];
+    renderBoard();
+    appendMessage("trace", `<span class="trace-ok">before_tool</span> preflight Trello ok · <span class="trace-ok">remover_tarefa</span> (${total}×) · <span class="trace-ok">after_tool</span> ok (${ms} ms)`);
+    appendMessage("agent", total ? `Arquivei todas as <strong>${total}</strong> tarefas. O quadro está vazio.` : "O quadro já está vazio.");
+    updateAudit("remover_tarefa", ms);
+    return;
+  }
+
   if (lower.includes("mover") || lower.includes("mova") || lower.includes("marcar") || lower.includes("condu") || lower.includes("conclu")) {
+    if (!tasks.length) {
+      appendMessage("agent", "O quadro está vazio. Crie uma tarefa primeiro.");
+      return;
+    }
     const targetStatus = normalizeStatus(text) || "Concluído";
     const found = tasks.find((t) => lower.includes(t.nome.toLowerCase())) || tasks.find((t) => t.status !== targetStatus);
     if (!found) {
@@ -146,7 +180,7 @@ function runCommand(input) {
 
   const ms = 24;
   appendMessage("trace", `<span class="trace-ok">before_tool</span> preflight Trello ok · <span class="trace-ok">listar_tarefas</span> · <span class="trace-ok">after_tool</span> envelope ok (${ms} ms)`);
-  appendMessage("agent", `Hoje você tem <strong>${tasks.length} tarefas</strong> no quadro DIO. Experimente criar uma tarefa, mover para <em>conduído</em> ou testar a conectividade.`);
+  appendMessage("agent", `Hoje você tem <strong>${tasks.length} tarefas</strong> no quadro DIO. Experimente criar uma tarefa, mover para <em>conduído</em>, remover ou testar a conectividade.`);
   updateAudit("listar_tarefas", ms);
 }
 
@@ -183,10 +217,10 @@ document.addEventListener("DOMContentLoaded", () => {
   });
 
   document.getElementById("reset-sim").addEventListener("click", () => {
-    tasks = structuredClone(INITIAL_TASKS);
+    tasks = [];
     auditCount = 0;
     document.getElementById("chat-log").innerHTML = "";
-    appendMessage("agent", "Olá! Hoje é <strong>15/12/2026</strong>. Quais são as tarefas do seu dia?");
+    appendMessage("agent", "Quadro limpo! Quais são as tarefas que você quer criar agora?");
     document.getElementById("audit-summary").textContent = "audit: 0 chamadas · preflight: api.trello.com TLSv1.3";
     renderBoard();
   });
