@@ -18,6 +18,10 @@ Google ADK · Gemini · py-trello · JSON Hub · TCP/IP Inspector
 Projeto do **Desafio DIO** (base: [`agents/agent04`](https://github.com/digitalinnovationone/agent-carbon-footprint/tree/main/agents/agent04)),
 evoluído com validação **JSON Hub** e diagnóstico de rede **DaemonCore-style TCP/IP Inspector** embutidos no *pipeline* de ferramentas.
 
+## 📸 Demonstração (`adk web` + Trello real)
+
+![Conversa no adk web (Pulseboard AI) ao lado do quadro DIO no Trello](assets/demo.png)
+
 ## ✨ O que o agente faz
 
 1. Abre a conversa com a data de hoje e pergunta as tarefas do dia.
@@ -99,7 +103,7 @@ Atalhos: `make setup | doctor | run | test | lint`. Docker: `docker compose up`.
 pulseboard/         agent.py · pipeline.py · json_hub.py · net_inspector.py · trello_service.py · cli.py · tools/
 tests/              pytest (Trello simulado)
 web/                página de apresentação interativa (pronta para deploy na Vercel)
-assets/             logo
+assets/             logo e print de demonstração (`demo.png`)
 .github/            CI, CodeQL, Dependabot, templates, CODEOWNERS
 ```
 
