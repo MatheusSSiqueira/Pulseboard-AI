@@ -7,4 +7,4 @@ COPY pulseboard ./pulseboard
 RUN useradd -m app && chown -R app /app
 USER app
 EXPOSE 8000
-CMD ["adk", "web", "--host", "0.0.0.0", "--port", "8000"]
+CMD ["python", "-m", "pulseboard", "--host", "0.0.0.0", "--port", "8000"]

@@ -95,6 +95,7 @@ Atalhos: `make setup | doctor | run | test | lint`. Docker: `docker compose up`.
 ```
 pulseboard/         agent.py · pipeline.py · json_hub.py · net_inspector.py · trello_service.py · cli.py · tools/
 tests/              pytest (Trello simulado)
+web/                página de apresentação interativa (pronta para deploy na Vercel)
 assets/             logo
 .github/            CI, CodeQL, Dependabot, templates, CODEOWNERS
 ```
