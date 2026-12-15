@@ -7,8 +7,11 @@ Google ADK · Gemini · py-trello · JSON Hub · TCP/IP Inspector
 
 [![CI](https://github.com/MatheusSSiqueira/Pulseboard-AI/actions/workflows/ci.yml/badge.svg)](https://github.com/MatheusSSiqueira/Pulseboard-AI/actions/workflows/ci.yml)
 [![CodeQL](https://github.com/MatheusSSiqueira/Pulseboard-AI/actions/workflows/codeql.yml/badge.svg)](https://github.com/MatheusSSiqueira/Pulseboard-AI/actions/workflows/codeql.yml)
+[![Live Demo](https://img.shields.io/badge/demo-Vercel-000000?logo=vercel)](https://pulseboard-ai-web.vercel.app/)
 ![Python](https://img.shields.io/badge/python-3.10%2B-blue)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green)](LICENSE)
+
+🌐 **[Acessar página interativa (Vercel)](https://pulseboard-ai-web.vercel.app/)**
 
 </div>
 
