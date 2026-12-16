@@ -90,11 +90,11 @@ python -m pulseboard.cli doctor
 ```bash
 python -m pulseboard   # abre o adk web com a marca "Pulseboard AI" (use também: make run)
 ```
-Abra http://localhost:8000 e selecione o agente `pulseboard`. O `adk web` puro continua funcionando, mas exibe o título padrão "Agent Development Kit" (o ADK só permite trocar a marca por flags).
+Depois de rodar o comando acima, acesse `http://localhost:8000` na sua máquina (ou abra a porta `8000` na aba **Portas** do GitHub Codespaces) e selecione o agente `pulseboard`. O `adk web` puro continua funcionando, mas exibe o título padrão "Agent Development Kit" (o ADK só permite trocar a marca por flags).
 
-**GitHub Codespaces:** `python -m pulseboard` já adiciona `--allow_origins '*'` automaticamente (sem isso o proxy do Codespaces causa `403` nos arquivos da UI e tela preta).
-**Modelo:** o padrão é `gemini-3.5-flash-lite`; se o Google descontinuar o modelo para a sua conta (erro `404 NOT_FOUND`), ajuste `PULSEBOARD_MODEL` no `.env`.
-Atalhos: `make setup | doctor | run | test | lint`. Docker: `docker compose up`.
+- **GitHub Codespaces:** `python -m pulseboard` já adiciona `--allow_origins '*'` automaticamente (sem isso o proxy do Codespaces causa `403` nos arquivos da UI e tela preta).
+- **Modelo:** o padrão é `gemini-3.5-flash-lite`; se o Google descontinuar o modelo para a sua conta (erro `404 NOT_FOUND`), ajuste `PULSEBOARD_MODEL` no `.env`.
+- **Atalhos e Docker:** `make setup | doctor | run | test | lint` ou `docker compose up`.
 
 > A chave gratuita do Gemini tem limite diário; para testar sem gastar cota, use `pytest` e o `doctor`.
 
