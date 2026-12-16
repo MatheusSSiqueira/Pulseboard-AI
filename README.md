@@ -69,7 +69,7 @@ flowchart LR
 * **Segurança**: a varredura exige `autorizado=true`, limita a 100 portas / 16 hosts e só aceita loopback, redes privadas ou `NET_INSPECTOR_ALLOWLIST`.
 
 ### Como testei
-`pytest` (21 testes, quadro Trello simulado, sockets reais em `127.0.0.1`) roda no CI em Python 3.10–3.13, e `python -m pulseboard.cli doctor` valida credenciais, rede e quadro reais. No `adk web`, experimente: *“importe estas tarefas: [{\"nome\":\"Estudar ADK\"}]”*, *“mova Estudar ADK para conduído”*, *“por que o Trello não responde?”*.
+`pytest` (26 testes, quadro Trello simulado, sockets reais em `127.0.0.1`) roda no CI em Python 3.10–3.13, e `python -m pulseboard.cli doctor` valida credenciais, rede e quadro reais. No `adk web`, experimente: *“importe estas tarefas: [{\"nome\":\"Estudar ADK\"}]”*, *“mova Estudar ADK para conduído”*, *“por que o Trello não responde?”*.
 
 ## ⚙️ Configuração
 
@@ -103,7 +103,7 @@ Depois de rodar o comando acima, acesse `http://localhost:8000` na sua máquina 
 pulseboard/         agent.py · pipeline.py · json_hub.py · net_inspector.py · trello_service.py · cli.py · tools/
 tests/              pytest (Trello simulado)
 web/                página de apresentação interativa (pronta para deploy na Vercel)
-assets/             logo e print de demonstração (`demo.png`)
+assets/             logo e print de demonstração (demo.png)
 .github/            CI, CodeQL, Dependabot, templates, CODEOWNERS
 ```
 
