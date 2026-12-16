@@ -108,7 +108,7 @@ assets/             logo e print de demonstração (`demo.png`)
 ```
 
 ## 🔀 Fluxo de contribuição (GitHub Flow)
-`main` é protegida e sempre implantável → branch `feat/…` / `fix/…` → PR (template) → CI verde → review → *squash merge*. Veja [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) e [CHANGELOG.md](CHANGELOG.md).
+`main` (estável) · `develop` (integração de contribuições) → crie `feat/…` ou `fix/…` a partir de `develop` → PR mirando em `develop` → CI + CodeQL verdes → *squash merge*. Veja [CONTRIBUTING.md](CONTRIBUTING.md), [SECURITY.md](SECURITY.md) e [CHANGELOG.md](CHANGELOG.md).
 
 ## 🔐 Segurança
 `.env` está no `.gitignore`; nenhuma chave é versionada. Se vazar um token, revogue-o em <https://trello.com/power-ups/admin>.
