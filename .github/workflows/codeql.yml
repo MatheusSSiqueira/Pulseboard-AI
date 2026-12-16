@@ -1,7 +1,7 @@
 name: CodeQL
 on:
-  push: { branches: [main] }
-  pull_request: { branches: [main] }
+  push: { branches: [main, develop] }
+  pull_request: { branches: [main, develop] }
   schedule: [{ cron: "0 6 * * 1" }]
 jobs:
   analyze:
